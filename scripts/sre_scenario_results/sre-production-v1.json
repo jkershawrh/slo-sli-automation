@@ -1,0 +1,75 @@
+{
+  "summary": {
+    "green": 6,
+    "amber": 2,
+    "red": 0
+  },
+  "scenarios": [
+    {
+      "scenario": "gradual_creep",
+      "category": "E",
+      "verdict": "GREEN",
+      "expected": "creep detected at +5%",
+      "observed": "first drift at +5%: class=availability_drop, magnitude=2.65525",
+      "detail": ""
+    },
+    {
+      "scenario": "deployment_regression",
+      "category": "E",
+      "verdict": "GREEN",
+      "expected": "detected latency_regression/high with deployment-aware remediation",
+      "observed": "class=latency_regression, severity=high, recs=4, deployment-aware=True",
+      "detail": ""
+    },
+    {
+      "scenario": "traffic_drop",
+      "category": "E",
+      "verdict": "GREEN",
+      "expected": "correctly identified throughput change, not latency improvement",
+      "observed": "class=throughput_collapse, cause=throughput_mean_rps breached at 15.6125x the band width (live value 99.1008 vs baseline 253.957), while error_rate_ratio increased from 0.00",
+      "detail": ""
+    },
+    {
+      "scenario": "cascade_failure",
+      "category": "E",
+      "verdict": "AMBER",
+      "expected": "classification gate held on cascade scenario",
+      "observed": "dominant=error_rate_elevation, err=classify: Traceback (most recent call last):\n  File \"/Users/jkershaw/Documents/slo-sli-automation/an",
+      "detail": ""
+    },
+    {
+      "scenario": "counter_reset",
+      "category": "F",
+      "verdict": "AMBER",
+      "expected": "counter reset detected as throughput collapse (possible false positive)",
+      "observed": "class=throughput_collapse; the 15% apparent dip from a counter reset is borderline vs. a true throughput regression",
+      "detail": ""
+    },
+    {
+      "scenario": "partial_coverage",
+      "category": "F",
+      "verdict": "GREEN",
+      "expected": "system works at 0.85 coverage (detected no_significant_drift)",
+      "observed": "baseline computed, deviation ran; dominant=no_significant_drift, mag=0.0",
+      "detail": ""
+    },
+    {
+      "scenario": "saturation_early_warning",
+      "category": "G",
+      "verdict": "GREEN",
+      "expected": "classified error_rate_reduction at magnitude 8.57",
+      "observed": "class=error_rate_reduction; the system responded to pre-incident signal",
+      "detail": ""
+    },
+    {
+      "scenario": "improvement_promotion",
+      "category": "G",
+      "verdict": "GREEN",
+      "expected": "classified improvement as error_rate_reduction",
+      "observed": "class=error_rate_reduction; the improvement was recognized",
+      "detail": ""
+    }
+  ],
+  "timestamp": "2026-12-10T22:56:01Z",
+  "methodology": "Multi-window time-series evidence with inter-correlated metrics; each scenario produces realistic production telemetry, feeds it through the real pipeline (baseline -> deviation -> live LLM classification -> gates), and scores whether the system detects at the right time, classifies correctly, and provides operationally useful recommendations."
+}
