@@ -1,0 +1,54 @@
+{
+  "model": "gaudi-qwen3-14b",
+  "base_url": "http://127.0.0.1:18183/v1",
+  "classify": {
+    "passed": 0,
+    "total": 4,
+    "runs": [
+      {
+        "fixture": "latency_regression",
+        "expected_class": "latency_regression",
+        "verdict": "GATE_FAILURE",
+        "wall_seconds": 14.3,
+        "timeout_risk": false,
+        "detail": "nalysis/classify.py\", line 593, in <module>\n    main()\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/classify.py\", line 588, in main\n    report = classify(drift_signal)\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/classify.py\", line 479, in classify\n    content = response.choices[0].message.content.strip()\nAttributeError: 'NoneType' object has no attribute 'strip'\n"
+      },
+      {
+        "fixture": "distribution_shift",
+        "expected_class": "distribution_shift",
+        "verdict": "GATE_FAILURE",
+        "wall_seconds": 17.0,
+        "timeout_risk": false,
+        "detail": "nalysis/classify.py\", line 593, in <module>\n    main()\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/classify.py\", line 588, in main\n    report = classify(drift_signal)\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/classify.py\", line 479, in classify\n    content = response.choices[0].message.content.strip()\nAttributeError: 'NoneType' object has no attribute 'strip'\n"
+      },
+      {
+        "fixture": "saturation_approach",
+        "expected_class": "saturation_approach",
+        "verdict": "GATE_FAILURE",
+        "wall_seconds": 17.0,
+        "timeout_risk": false,
+        "detail": "nalysis/classify.py\", line 593, in <module>\n    main()\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/classify.py\", line 588, in main\n    report = classify(drift_signal)\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/classify.py\", line 479, in classify\n    content = response.choices[0].message.content.strip()\nAttributeError: 'NoneType' object has no attribute 'strip'\n"
+      },
+      {
+        "fixture": "no_significant_drift",
+        "expected_class": "no_significant_drift",
+        "verdict": "GATE_FAILURE",
+        "wall_seconds": 12.8,
+        "timeout_risk": false,
+        "detail": "nalysis/classify.py\", line 593, in <module>\n    main()\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/classify.py\", line 588, in main\n    report = classify(drift_signal)\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/classify.py\", line 479, in classify\n    content = response.choices[0].message.content.strip()\nAttributeError: 'NoneType' object has no attribute 'strip'\n"
+      }
+    ]
+  },
+  "proposal": {
+    "verdict": "GATE_FAILURE",
+    "wall_seconds": 92.3,
+    "error_tail": "9/lib/python/site-packages/httpcore/_sync/http11.py\", line 136, in handle_request\n    raise exc\n  File \"/Users/jkershaw/Library/Python/3.9/lib/python/site-packages/httpcore/_sync/http11.py\", line 106, in handle_request\n    ) = self._receive_response_headers(**kwargs)\n  File \"/Users/jkershaw/Library/Python/3.9/lib/python/site-packages/httpcore/_sync/http11.py\", line 177, in _receive_response_headers\n    event = self._receive_event(timeout=timeout)\n  File \"/Users/jkershaw/Library/Python/3.9/lib/python/site-packages/httpcore/_sync/http11.py\", line 217, in _receive_event\n    data = self._network_s",
+    "note": "failure reproduced the 8B class disease, or a new one above"
+  },
+  "verdict": {
+    "classify_pass": "0/4",
+    "proposal_pass": false,
+    "timeout_risk_calls": 0,
+    "overall": "NOT_QUALIFIED"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "model": "qwen3-14b",
+  "base_url": "https://maas-rhdp.apps.maas.redhatworks.io/v1",
+  "classify": {
+    "passed": 0,
+    "total": 4,
+    "runs": [
+      {
+        "fixture": "latency_regression",
+        "expected_class": "latency_regression",
+        "verdict": "GATE_FAILURE",
+        "wall_seconds": 14.4,
+        "timeout_risk": false,
+        "detail": "ect\n    stream = self._network_backend.connect_tcp(**kwargs)\n  File \"/Users/jkershaw/Library/Python/3.9/lib/python/site-packages/httpcore/_backends/sync.py\", line 215, in connect_tcp\n    sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py\", line 135, in __exit__\n "
+      },
+      {
+        "fixture": "distribution_shift",
+        "expected_class": "distribution_shift",
+        "verdict": "GATE_FAILURE",
+        "wall_seconds": 14.5,
+        "timeout_risk": false,
+        "detail": "ect\n    stream = self._network_backend.connect_tcp(**kwargs)\n  File \"/Users/jkershaw/Library/Python/3.9/lib/python/site-packages/httpcore/_backends/sync.py\", line 215, in connect_tcp\n    sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py\", line 135, in __exit__\n "
+      },
+      {
+        "fixture": "saturation_approach",
+        "expected_class": "saturation_approach",
+        "verdict": "GATE_FAILURE",
+        "wall_seconds": 19.3,
+        "timeout_risk": false,
+        "detail": "ect\n    stream = self._network_backend.connect_tcp(**kwargs)\n  File \"/Users/jkershaw/Library/Python/3.9/lib/python/site-packages/httpcore/_backends/sync.py\", line 215, in connect_tcp\n    sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py\", line 135, in __exit__\n "
+      },
+      {
+        "fixture": "no_significant_drift",
+        "expected_class": "no_significant_drift",
+        "verdict": "GATE_FAILURE",
+        "wall_seconds": 28.9,
+        "timeout_risk": true,
+        "detail": "ect\n    stream = self._network_backend.connect_tcp(**kwargs)\n  File \"/Users/jkershaw/Library/Python/3.9/lib/python/site-packages/httpcore/_backends/sync.py\", line 215, in connect_tcp\n    sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py\", line 135, in __exit__\n "
+      }
+    ]
+  },
+  "proposal": {
+    "verdict": "GATE_FAILURE",
+    "wall_seconds": 15.2,
+    "error_tail": "ync/connection.py\", line 78, in handle_request\n    stream = self._connect(request)\n  File \"/Users/jkershaw/Library/Python/3.9/lib/python/site-packages/httpcore/_sync/connection.py\", line 124, in _connect\n    stream = self._network_backend.connect_tcp(**kwargs)\n  File \"/Users/jkershaw/Library/Python/3.9/lib/python/site-packages/httpcore/_backends/sync.py\", line 215, in connect_tcp\n    sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py\", line 135, in __exit__\n ",
+    "note": "failure reproduced the 8B class disease, or a new one above"
+  },
+  "verdict": {
+    "classify_pass": "0/4",
+    "proposal_pass": false,
+    "timeout_risk_calls": 1,
+    "overall": "NOT_QUALIFIED"
+  }
+}

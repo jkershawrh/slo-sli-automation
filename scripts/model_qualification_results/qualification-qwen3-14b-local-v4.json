@@ -1,0 +1,72 @@
+{
+  "model": "gaudi-qwen3-14b",
+  "base_url": "http://127.0.0.1:18183/v1",
+  "classify": {
+    "passed": 2,
+    "total": 4,
+    "runs": [
+      {
+        "fixture": "latency_regression",
+        "expected_class": "latency_regression",
+        "verdict": "PASS",
+        "wall_seconds": 15.7,
+        "timeout_risk": false,
+        "detail": {
+          "classified": "latency_regression",
+          "severity": "medium",
+          "likely_cause": "latency_p99_ms breached at 750ms (live value) compared to a baseline of 500ms, with a deviation of 250ms (50% relative deviation). The p50 latency is stable at 125ms (vs baseline 120ms), indicating a ",
+          "recommendations": 4,
+          "evidence_constraint": "measured-drift-v1"
+        }
+      },
+      {
+        "fixture": "distribution_shift",
+        "expected_class": "distribution_shift",
+        "verdict": "WRONG_CLASS",
+        "wall_seconds": 14.7,
+        "timeout_risk": false,
+        "detail": {
+          "classified": "latency_regression",
+          "severity": "medium",
+          "likely_cause": "latency_p99_ms breached at 750ms (live value) compared to a baseline of 500ms, with a deviation of 250ms (50% relative deviation). The p50 latency is stable at 122ms (vs baseline 120ms), indicating a ",
+          "recommendations": 4,
+          "evidence_constraint": "measured-drift-v1"
+        }
+      },
+      {
+        "fixture": "saturation_approach",
+        "expected_class": "saturation_approach",
+        "verdict": "PASS",
+        "wall_seconds": 11.5,
+        "timeout_risk": false,
+        "detail": {
+          "classified": "saturation_approach",
+          "severity": "medium",
+          "likely_cause": "cpu_mean_ratio breached at 1.125x the band width (live_value 0.85 vs baseline 0.4), indicating resource utilization is increasing beyond acceptable limits. Latency_p99_ms and latency_p50_ms show small",
+          "recommendations": 3,
+          "evidence_constraint": "measured-drift-v1"
+        }
+      },
+      {
+        "fixture": "no_significant_drift",
+        "expected_class": "no_significant_drift",
+        "verdict": "GATE_FAILURE",
+        "wall_seconds": 36.0,
+        "timeout_risk": true,
+        "detail": "   report = classify(drift_signal)\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/classify.py\", line 571, in classify\n    raise RuntimeError(\nRuntimeError: LLM failed consistency check after 3 retries. Last error: Consistency check failed: Numeric citation -2 is not supported by the evidence or declared policy; Numeric citation -2 is not supported by the evidence or declared policy\n"
+      }
+    ]
+  },
+  "proposal": {
+    "verdict": "GATE_FAILURE",
+    "wall_seconds": 92.3,
+    "error_tail": "9/lib/python/site-packages/httpcore/_sync/http11.py\", line 136, in handle_request\n    raise exc\n  File \"/Users/jkershaw/Library/Python/3.9/lib/python/site-packages/httpcore/_sync/http11.py\", line 106, in handle_request\n    ) = self._receive_response_headers(**kwargs)\n  File \"/Users/jkershaw/Library/Python/3.9/lib/python/site-packages/httpcore/_sync/http11.py\", line 177, in _receive_response_headers\n    event = self._receive_event(timeout=timeout)\n  File \"/Users/jkershaw/Library/Python/3.9/lib/python/site-packages/httpcore/_sync/http11.py\", line 217, in _receive_event\n    data = self._network_s",
+    "note": "failure reproduced the 8B class disease, or a new one above"
+  },
+  "verdict": {
+    "classify_pass": "2/4",
+    "proposal_pass": false,
+    "timeout_risk_calls": 1,
+    "overall": "NOT_QUALIFIED"
+  }
+}

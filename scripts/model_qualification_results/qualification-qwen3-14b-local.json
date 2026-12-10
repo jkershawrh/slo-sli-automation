@@ -1,0 +1,54 @@
+{
+  "model": "gaudi-qwen3-14b",
+  "base_url": "http://127.0.0.1:18183/v1",
+  "classify": {
+    "passed": 0,
+    "total": 4,
+    "runs": [
+      {
+        "fixture": "latency_regression",
+        "expected_class": "latency_regression",
+        "verdict": "GATE_FAILURE",
+        "wall_seconds": 113.3,
+        "timeout_risk": true,
+        "detail": "ule>\n    main()\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/classify.py\", line 588, in main\n    report = classify(drift_signal)\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/classify.py\", line 504, in classify\n    raise RuntimeError(\nRuntimeError: LLM failed to produce valid JSON after 3 retries. Last error: Invalid JSON: Expecting value: line 1 column 1 (char 0)\n"
+      },
+      {
+        "fixture": "distribution_shift",
+        "expected_class": "distribution_shift",
+        "verdict": "GATE_FAILURE",
+        "wall_seconds": 141.2,
+        "timeout_risk": true,
+        "detail": "ule>\n    main()\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/classify.py\", line 588, in main\n    report = classify(drift_signal)\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/classify.py\", line 504, in classify\n    raise RuntimeError(\nRuntimeError: LLM failed to produce valid JSON after 3 retries. Last error: Invalid JSON: Expecting value: line 1 column 1 (char 0)\n"
+      },
+      {
+        "fixture": "saturation_approach",
+        "expected_class": "saturation_approach",
+        "verdict": "GATE_FAILURE",
+        "wall_seconds": 107.1,
+        "timeout_risk": true,
+        "detail": "ule>\n    main()\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/classify.py\", line 588, in main\n    report = classify(drift_signal)\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/classify.py\", line 504, in classify\n    raise RuntimeError(\nRuntimeError: LLM failed to produce valid JSON after 3 retries. Last error: Invalid JSON: Expecting value: line 1 column 1 (char 0)\n"
+      },
+      {
+        "fixture": "no_significant_drift",
+        "expected_class": "no_significant_drift",
+        "verdict": "GATE_FAILURE",
+        "wall_seconds": 241.4,
+        "timeout_risk": true,
+        "detail": "ule>\n    main()\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/classify.py\", line 588, in main\n    report = classify(drift_signal)\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/classify.py\", line 504, in classify\n    raise RuntimeError(\nRuntimeError: LLM failed to produce valid JSON after 3 retries. Last error: Invalid JSON: Expecting value: line 1 column 1 (char 0)\n"
+      }
+    ]
+  },
+  "proposal": {
+    "verdict": "GATE_FAILURE",
+    "wall_seconds": 115.7,
+    "error_tail": "9/lib/python/site-packages/httpcore/_sync/http11.py\", line 136, in handle_request\n    raise exc\n  File \"/Users/jkershaw/Library/Python/3.9/lib/python/site-packages/httpcore/_sync/http11.py\", line 106, in handle_request\n    ) = self._receive_response_headers(**kwargs)\n  File \"/Users/jkershaw/Library/Python/3.9/lib/python/site-packages/httpcore/_sync/http11.py\", line 177, in _receive_response_headers\n    event = self._receive_event(timeout=timeout)\n  File \"/Users/jkershaw/Library/Python/3.9/lib/python/site-packages/httpcore/_sync/http11.py\", line 217, in _receive_event\n    data = self._network_s",
+    "note": "failure reproduced the 8B class disease, or a new one above"
+  },
+  "verdict": {
+    "classify_pass": "0/4",
+    "proposal_pass": false,
+    "timeout_risk_calls": 4,
+    "overall": "NOT_QUALIFIED"
+  }
+}
