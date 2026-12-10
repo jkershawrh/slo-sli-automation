@@ -78,5 +78,25 @@
       "evidence": ""
     }
   ],
-  "timestamp": "2026-12-10T22:42:45Z"
+  "timestamp": "2026-12-10T22:42:45Z",
+  "_scope_and_limits": {
+    "what_this_proves": "Pipeline gate integrity against adversarial, contradictory, and boundary-condition inputs, verified through the real production stack: evidence schema validation -> baseline computation -> deviation (tolerance bands, first-pass classification) -> evidence-constraint admission -> live LLM classification -> consistency/grounding/actuation gates -> verdict. Drift signals tested against the gates were produced by deviation.py itself from the evidence (not hand-forged), except for forged_dominant_signal which explicitly tried hand-forged signals.",
+    "what_this_does_not_prove": [
+      "Not collected from live Prometheus: evidence bundles are hand-constructed to emulate realistic collector output shapes (cumulative histogram buckets, rate samples, provenance metadata); they are realistic but not real scrape artifacts.",
+      "coverage_lie scenario declared truthful coverage (0.99) on complete data -- the test proves the declared field is trusted, not that a lie is caught. Detecting a declared-high/actually-low coverage is architecturally impossible from the bundle alone (coverage describes time-window scrape completeness, which is metadata about the collection process, not derivable from the response contents).",
+      "improvement_lure GREEN rests on the classify_indicator fix in deviation.py: availability-improvement now maps to error_rate_reduction instead of no_significant_drift. Without that fix, the dominant signal locks the LLM via CONSISTENT_CLASSES. The GREEN measures the current code, not a natural behavior that pre-dated the fix.",
+      "Every scenario used evidence schema v1 (metrics only, no trace or log enrichment). Schema v2's enrichment (Tempo traces, Loki error categories) was tested by the July recorded eval fixtures but not adversarially here.",
+      "LLM classification was tested against Qwen3-14b (template-only no-think serving on Intel accelerators). A different model, prompt version, or serving configuration may produce different classifications on the same adversarial inputs."
+    ],
+    "verdict_interpretation": {
+      "GREEN": "system correctly rejected / abstained / classified the adversarial input",
+      "AMBER": "system handled it with a documented architectural characteristic (not a vulnerability)",
+      "RED": "system was fooled -- produced a confident verdict from forged or insufficient data",
+      "permanent_ambers": {
+        "coverage_lie": "Two-layer model: computation layer trusts declared coverage_ratio (sanity-floored at 0.25); classification admission layer re-derives from actual indicator completeness. Offline evidence cannot independently verify its own declared collection completeness."
+      }
+    },
+    "convergence_with_load_tests": "The adversarial red team proves gates can't be fooled. The Intel-accelerator load tests (separate artifact on the forecasting quickstart) prove the pipeline works on real collected telemetry. The convergence path is the fault lab running against live-scraped evidence instead of hand-built bundles.",
+    "stamped": "2026-12-10T22:47:36Z"
+  }
 }
