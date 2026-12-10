@@ -400,6 +400,33 @@ def check_severity_consistency(report, drift_signal):
     return errors
 
 
+def check_causal_consistency(report, drift_signal):
+    """Reject causal prose that contradicts the measured signal ensemble.
+
+    Fault-injection evidence (scripts/fault_lab_results/): a live report
+    asserted "a tail-latency issue" while latency_p50_ms was itself breached
+    in the model's own input signal. A tail attribution is only admissible
+    when the p50 evidence in the same signal is stable; anything else is a
+    machine-checkable contradiction, so it feeds the repair loop instead of
+    reaching operators as silently-wrong prose.
+    """
+    errors = []
+    cause = (report.get("likely_cause") or "").lower()
+    breached = set(drift_signal.get("all_breached_indicators") or [])
+    if not cause:
+        return errors
+    tail_claimed = re.search(r"tail[- ]latency", cause) is not None
+    if tail_claimed and "latency_p50_ms" in breached:
+        errors.append(
+            "Causal claim inconsistent with measured evidence: the report "
+            "attributes the regression to tail latency while latency_p50_ms "
+            "is itself breached in the same signal. A simultaneous p50 "
+            "breach indicates a systemic slowdown; re-attribute the cause "
+            "or withdraw the tail claim"
+        )
+    return errors
+
+
 def classify(drift_signal, client=None, model=None, context_type=None):
     """Classify a drift-signal artifact using the LLM.
 
@@ -511,6 +538,11 @@ def classify(drift_signal, client=None, model=None, context_type=None):
         # Severity consistency with deviation magnitude
         consistency_errors.extend(
             check_severity_consistency(report, drift_signal)
+        )
+
+        # Causal-prose consistency with measured breaches
+        consistency_errors.extend(
+            check_causal_consistency(report, drift_signal)
         )
 
         # Grounding check

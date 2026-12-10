@@ -28,6 +28,7 @@ from evals.drift_runner import (
 )
 from classify import (
     check_actuation,
+    check_causal_consistency,
     check_class_consistency,
     check_grounding as classify_check_grounding,
     check_severity_consistency,
@@ -203,6 +204,35 @@ class TestClassValidity:
 # ---------------------------------------------------------------------------
 # Test 5: Class consistency catches contradicting dominant signal
 # ---------------------------------------------------------------------------
+
+
+class TestCausalConsistency:
+    """Tail-attribution prose is only admissible when p50 evidence is stable."""
+
+    def test_tail_claim_rejected_when_p50_breached(self):
+        signal = {"all_breached_indicators": ["latency_p99_ms", "latency_p50_ms"]}
+        report = {
+            "likely_cause": "Breached 9.05x the band, indicating "
+            "a tail-latency issue isolated from request handling"
+        }
+        errors = check_causal_consistency(report, signal)
+        assert errors, "Tail claim with breached p50 must be rejected"
+        assert "latency_p50_ms" in " ".join(errors)
+
+    def test_tail_claim_allowed_when_p50_stable(self):
+        signal = {"all_breached_indicators": ["latency_p99_ms"]}
+        report = {"likely_cause": "a tail-latency issue while p50 is stable"}
+        assert check_causal_consistency(report, signal) == []
+
+    def test_systemic_claim_allowed_when_both_breached(self):
+        signal = {"all_breached_indicators": ["latency_p99_ms", "latency_p50_ms"]}
+        report = {"likely_cause": "a systemic slowdown across all requests"}
+        assert check_causal_consistency(report, signal) == []
+
+    def test_non_latency_cause_is_never_affected(self):
+        signal = {"all_breached_indicators": ["error_rate_ratio"]}
+        report = {"likely_cause": "Error rate elevated by a failing dependency"}
+        assert check_causal_consistency(report, signal) == []
 
 
 class TestClassConsistency:
