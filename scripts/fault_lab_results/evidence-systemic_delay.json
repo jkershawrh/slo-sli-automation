@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "service": "fault-lab-svc",
+  "namespace": "fault-lab",
+  "lookback_window": "1h",
+  "collected_at": "2026-12-10T05:02:15Z",
+  "coverage_ratio": 1.0,
+  "series": {
+    "latency_histogram": {
+      "metric_name": "http_request_duration_seconds_bucket",
+      "buckets": [
+        {
+          "le": 0.005,
+          "count": 152
+        },
+        {
+          "le": 0.01,
+          "count": 152
+        },
+        {
+          "le": 0.025,
+          "count": 152
+        },
+        {
+          "le": 0.05,
+          "count": 152
+        },
+        {
+          "le": 0.1,
+          "count": 152
+        },
+        {
+          "le": 0.25,
+          "count": 5390
+        },
+        {
+          "le": 0.5,
+          "count": 5390
+        },
+        {
+          "le": 1.0,
+          "count": 5390
+        },
+        {
+          "le": 2.5,
+          "count": 5390
+        },
+        {
+          "le": 5.0,
+          "count": 5390
+        },
+        {
+          "le": 10.0,
+          "count": 5390
+        },
+        {
+          "le": "+Inf",
+          "count": 5390
+        }
+      ],
+      "total_count": 5390,
+      "sum": 785.675
+    },
+    "request_total": {
+      "metric_name": "http_requests_total",
+      "total": 5390,
+      "rate_samples": [
+        {
+          "timestamp": "2026-12-10T05:00:50Z",
+          "value": 56.6
+        },
+        {
+          "timestamp": "2026-12-10T05:00:55Z",
+          "value": 60.2
+        },
+        {
+          "timestamp": "2026-12-10T05:01:00Z",
+          "value": 60.2
+        },
+        {
+          "timestamp": "2026-12-10T05:01:05Z",
+          "value": 60.0
+        },
+        {
+          "timestamp": "2026-12-10T05:01:10Z",
+          "value": 59.8
+        },
+        {
+          "timestamp": "2026-12-10T05:01:15Z",
+          "value": 60.6
+        },
+        {
+          "timestamp": "2026-12-10T05:01:20Z",
+          "value": 59.4
+        },
+        {
+          "timestamp": "2026-12-10T05:01:25Z",
+          "value": 60.6
+        },
+        {
+          "timestamp": "2026-12-10T05:01:30Z",
+          "value": 59.6
+        },
+        {
+          "timestamp": "2026-12-10T05:01:35Z",
+          "value": 60.0
+        },
+        {
+          "timestamp": "2026-12-10T05:01:40Z",
+          "value": 60.2
+        },
+        {
+          "timestamp": "2026-12-10T05:01:45Z",
+          "value": 60.0
+        },
+        {
+          "timestamp": "2026-12-10T05:01:50Z",
+          "value": 60.2
+        },
+        {
+          "timestamp": "2026-12-10T05:01:55Z",
+          "value": 60.0
+        },
+        {
+          "timestamp": "2026-12-10T05:02:00Z",
+          "value": 60.0
+        },
+        {
+          "timestamp": "2026-12-10T05:02:05Z",
+          "value": 60.2
+        },
+        {
+          "timestamp": "2026-12-10T05:02:10Z",
+          "value": 60.0
+        },
+        {
+          "timestamp": "2026-12-10T05:02:15Z",
+          "value": 60.0
+        }
+      ]
+    },
+    "error_total": {
+      "metric_name": "http_requests_errors_total",
+      "total": 152
+    }
+  },
+  "provenance": {
+    "prometheus_endpoint": "fault-lab://instrumented-simulator",
+    "query_timestamps": {
+      "start": "2026-12-10T05:00:45Z",
+      "end": "2026-12-10T05:02:15Z"
+    },
+    "queries": {
+      "latency": "fault_lab: histogram of executed request latencies (window deltas)",
+      "request_total": "fault_lab: executed requests, open-loop 40 rps target",
+      "error_total": "fault_lab: 5xx responses emitted by the simulated downstream"
+    }
+  }
+}

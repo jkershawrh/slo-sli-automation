@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-10T04:59:04Z",
+  "indicators": {
+    "availability": {
+      "definition": "1 - (error_count / total_count)",
+      "ratio": 0.970692
+    },
+    "error_rate": {
+      "error_count": 158,
+      "ratio": 0.0293081,
+      "source_query": "fault_lab: 5xx responses emitted by the simulated downstream",
+      "stddev": 0.00229721,
+      "total_count": 5391
+    },
+    "latency": {
+      "histogram_buckets_seconds": [
+        0.005,
+        0.01,
+        0.025,
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        2.5,
+        5.0,
+        10.0
+      ],
+      "p50_ms": 32.4095,
+      "p90_ms": 46.6563,
+      "p95_ms": 48.4372,
+      "p99_ms": 49.8619,
+      "sample_count": 5391,
+      "source_query": "fault_lab: histogram of executed request latencies (window deltas)",
+      "stddev_ms": 10.9747
+    },
+    "throughput": {
+      "mean_rps": 59.9,
+      "p95_rps": 60.6,
+      "sample_count": 18,
+      "stddev_rps": 0.600925
+    }
+  },
+  "lookback_window": "1h",
+  "namespace": "fault-lab",
+  "provenance": {
+    "coverage_ratio": 1.0,
+    "prometheus_endpoint": "fault-lab://instrumented-simulator",
+    "query_timestamps": {
+      "end": "2026-12-10T04:59:04Z",
+      "start": "2026-12-10T04:57:34Z"
+    }
+  },
+  "schema_version": 1,
+  "service": "fault-lab-svc"
+}

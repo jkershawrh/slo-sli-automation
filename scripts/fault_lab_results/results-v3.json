@@ -1,0 +1,245 @@
+{
+  "baseline_p99_ms": 49.8619,
+  "faults": [
+    {
+      "live_classify": {
+        "mode": "tail_delay",
+        "classification": "latency_regression",
+        "expected_class": [
+          "latency_regression"
+        ],
+        "classification_ok": true,
+        "severity": "high",
+        "cause_named": true,
+        "cause_excerpt": "latency_p99_ms breached at 483.06ms vs 49.8619ms baseline, indicating a significant latency regression. The breach magnitude is 19.7362x the band width, suggesting a substantial slowdown. The p50 latency is stable at 35.",
+        "action_targeted": false,
+        "action_excerpt": "Investigate and address the root cause of the latency regression",
+        "recommendation_count": 3,
+        "evidence_constraint": "measured-drift-v1"
+      },
+      "report": {
+        "classification": "latency_regression",
+        "evidence_constraint": {
+          "breached_indicators": [
+            "latency_p99_ms"
+          ],
+          "coverage_ratio": 1.0,
+          "input_sha256": "942bc14d615313cd75029edb20ab55ce445570d0c99767d57aa67fc25362e7a4",
+          "measured_indicators": [
+            "latency_p99_ms",
+            "latency_p50_ms",
+            "error_rate_ratio",
+            "availability_ratio",
+            "throughput_mean_rps"
+          ],
+          "policy": "measured-drift-v1",
+          "prose_status": "advisory_not_verified_causality"
+        },
+        "likely_cause": "latency_p99_ms breached at 483.06ms vs 49.8619ms baseline, indicating a significant latency regression. The breach magnitude is 19.7362x the band width, suggesting a substantial slowdown. The p50 latency is stable at 35.5686ms, but the p99 latency has diverged, indicating a tail-latency issue.",
+        "recommendations": [
+          {
+            "action": "Investigate and address the root cause of the latency regression",
+            "confidence": "high",
+            "rationale": "The significant breach magnitude and divergence of p99 latency from p50 latency suggest a substantial slowdown that requires immediate attention.",
+            "remediation_plan": {
+              "evidence_basis": "latency_p99_ms breached at 483.06ms vs 49.8619ms baseline, with a breach magnitude of 19.7362x the band width",
+              "expected_impact": "Reducing latency regression by addressing the root cause will improve service performance and user experience",
+              "priority": "immediate",
+              "verification_method": "Re-run drift detection after 1h, verify latency_p99_ms returns within tolerance band [27.9125, 71.8113]"
+            }
+          },
+          {
+            "action": "Monitor and analyze system logs for any errors or exceptions related to the latency regression",
+            "confidence": "medium",
+            "rationale": "Analyzing system logs may provide insights into the root cause of the latency regression and help identify any potential issues",
+            "remediation_plan": {
+              "evidence_basis": "The significant breach magnitude and divergence of p99 latency from p50 latency suggest a substantial slowdown that requires investigation",
+              "expected_impact": "Identifying and addressing the root cause of the latency regression will improve service performance and user experience",
+              "priority": "short_term",
+              "verification_method": "Review system logs for any errors or exceptions related to the latency regression"
+            }
+          },
+          {
+            "action": "Consider implementing load balancing or autoscaling to improve service capacity and reduce latency",
+            "confidence": "low",
+            "rationale": "Implementing load balancing or autoscaling may help improve service capacity and reduce latency, but it is not a direct solution to the latency regression",
+            "remediation_plan": {
+              "evidence_basis": "The significant breach magnitude and divergence of p99 latency from p50 latency suggest a substantial slowdown that requires capacity planning",
+              "expected_impact": "Implementing load balancing or autoscaling may help improve service capacity and reduce latency",
+              "priority": "long_term",
+              "verification_method": "Monitor service performance and latency after implementing load balancing or autoscaling"
+            }
+          }
+        ],
+        "schema_version": 1,
+        "service": "fault-lab-svc",
+        "severity": "high"
+      }
+    },
+    {
+      "live_classify": {
+        "mode": "systemic_delay",
+        "classification": "latency_regression",
+        "expected_class": [
+          "latency_regression"
+        ],
+        "classification_ok": true,
+        "severity": "critical",
+        "cause_named": false,
+        "cause_excerpt": "latency_p99_ms breached at 9.04784x the band width while error_rate remained within tolerance, indicating a tail-latency issue isolated from request handling correctness",
+        "action_targeted": true,
+        "action_excerpt": "Assess blast radius and consider rollback if recent deployment",
+        "recommendation_count": 3,
+        "evidence_constraint": "measured-drift-v1"
+      },
+      "report": {
+        "classification": "latency_regression",
+        "evidence_constraint": {
+          "breached_indicators": [
+            "latency_p50_ms",
+            "latency_p99_ms"
+          ],
+          "coverage_ratio": 1.0,
+          "input_sha256": "688d2ee185d4340feeb04091e0b309d02c4f99b3fa5430c5b4bbb1f3952f1932",
+          "measured_indicators": [
+            "latency_p99_ms",
+            "latency_p50_ms",
+            "error_rate_ratio",
+            "availability_ratio",
+            "throughput_mean_rps"
+          ],
+          "policy": "measured-drift-v1",
+          "prose_status": "advisory_not_verified_causality"
+        },
+        "likely_cause": "latency_p99_ms breached at 9.04784x the band width while error_rate remained within tolerance, indicating a tail-latency issue isolated from request handling correctness",
+        "recommendations": [
+          {
+            "action": "Assess blast radius and consider rollback if recent deployment",
+            "confidence": "high",
+            "rationale": "latency_p99_ms and latency_p50_ms both breached their tolerance bands, indicating a widespread latency issue. This suggests a potential blast radius that requires immediate assessment.",
+            "remediation_plan": {
+              "evidence_basis": "latency_p99_ms and latency_p50_ms both breached their tolerance bands",
+              "expected_impact": "Prevent further degradation and contain the issue",
+              "priority": "immediate",
+              "verification_method": "Re-run drift detection after 1h, verify latency_p99_ms and latency_p50_ms return within tolerance bands"
+            }
+          },
+          {
+            "action": "Investigate specific areas the telemetry points to",
+            "confidence": "medium",
+            "rationale": "latency_p99_ms and latency_p50_ms both increased, while error_rate remained stable. This suggests a potential issue with request handling or downstream dependencies.",
+            "remediation_plan": {
+              "evidence_basis": "latency_p99_ms and latency_p50_ms both increased, while error_rate remained stable",
+              "expected_impact": "Identify and address the root cause of the latency issue",
+              "priority": "short_term",
+              "verification_method": "Analyze logs and telemetry data to identify the root cause of the latency issue"
+            }
+          },
+          {
+            "action": "Prevent recurrence by monitoring and alerting on latency metrics",
+            "confidence": "low",
+            "rationale": "latency_p99_ms and latency_p50_ms both breached their tolerance bands, indicating a potential issue with request handling or downstream dependencies.",
+            "remediation_plan": {
+              "evidence_basis": "latency_p99_ms and latency_p50_ms both breached their tolerance bands",
+              "expected_impact": "Prevent future latency issues by monitoring and alerting on latency metrics",
+              "priority": "long_term",
+              "verification_method": "Verify that latency metrics are within tolerance bands after implementing monitoring and alerting"
+            }
+          }
+        ],
+        "schema_version": 1,
+        "service": "fault-lab-svc",
+        "severity": "critical"
+      }
+    },
+    {
+      "live_classify": {
+        "mode": "error_spike",
+        "classification": "availability_drop",
+        "expected_class": [
+          "availability_drop",
+          "error_rate_elevation"
+        ],
+        "classification_ok": true,
+        "severity": "critical",
+        "cause_named": true,
+        "cause_excerpt": "availability_ratio breached at 21.4789x the band width while error_rate_ratio also breached, indicating a systemic issue affecting both availability and error rate. This is not a tail-latency issue as p50 and p99 latenci",
+        "action_targeted": true,
+        "action_excerpt": "Assess blast radius and consider rollback if recent deployment",
+        "recommendation_count": 3,
+        "evidence_constraint": "measured-drift-v1"
+      },
+      "report": {
+        "classification": "availability_drop",
+        "evidence_constraint": {
+          "breached_indicators": [
+            "availability_ratio",
+            "error_rate_ratio"
+          ],
+          "coverage_ratio": 1.0,
+          "input_sha256": "b7e757074bd58e7b745cf56308744464ec19c8e184b30747ef3eac184cb1ab52",
+          "measured_indicators": [
+            "latency_p99_ms",
+            "latency_p50_ms",
+            "error_rate_ratio",
+            "availability_ratio",
+            "throughput_mean_rps"
+          ],
+          "policy": "measured-drift-v1",
+          "prose_status": "advisory_not_verified_causality"
+        },
+        "likely_cause": "availability_ratio breached at 21.4789x the band width while error_rate_ratio also breached, indicating a systemic issue affecting both availability and error rate. This is not a tail-latency issue as p50 and p99 latencies are stable.",
+        "recommendations": [
+          {
+            "action": "Assess blast radius and consider rollback if recent deployment",
+            "confidence": "high",
+            "rationale": "availability_ratio and error_rate_ratio both breached, suggesting a widespread impact. This is a critical issue requiring immediate attention.",
+            "remediation_plan": {
+              "evidence_basis": "availability_ratio and error_rate_ratio breached",
+              "expected_impact": "Prevent further degradation and restore service availability",
+              "priority": "immediate",
+              "verification_method": "Re-run drift detection after 1h, verify availability_ratio and error_rate_ratio return within tolerance bands"
+            }
+          },
+          {
+            "action": "Investigate specific areas the telemetry points to",
+            "confidence": "medium",
+            "rationale": "availability_ratio and error_rate_ratio both breached, suggesting a systemic issue. Investigate correlated services and dependencies to identify the root cause.",
+            "remediation_plan": {
+              "evidence_basis": "availability_ratio and error_rate_ratio breached",
+              "expected_impact": "Identify and address the root cause of the systemic issue",
+              "priority": "short_term",
+              "verification_method": "Analyze logs and telemetry data to confirm the root cause and verify the fix"
+            }
+          },
+          {
+            "action": "Prevent recurrence by monitoring, alerting, and capacity planning",
+            "confidence": "low",
+            "rationale": "The systemic issue affecting availability and error rate suggests a need for long-term prevention measures. Monitor and alert on key indicators, and plan for capacity increases to prevent similar issues in the future.",
+            "remediation_plan": {
+              "evidence_basis": "availability_ratio and error_rate_ratio breached",
+              "expected_impact": "Prevent similar issues in the future",
+              "priority": "long_term",
+              "verification_method": "Regularly review telemetry data and adjust monitoring and alerting thresholds as needed"
+            }
+          }
+        ],
+        "schema_version": 1,
+        "service": "fault-lab-svc",
+        "severity": "critical"
+      }
+    }
+  ],
+  "recovery": {
+    "expected": [
+      "no_significant_drift",
+      "latency_improvement",
+      "error_rate_reduction"
+    ],
+    "observed": "no_significant_drift",
+    "dominant_magnitude": 0.0,
+    "severity": "info",
+    "note": "near-band positive results on a noise-level magnitude are statistical, not regressions (2-sigma bands admit ~5% noise breaches)",
+    "ok": true
+  }
+}

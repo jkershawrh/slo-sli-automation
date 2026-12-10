@@ -1,0 +1,34 @@
+{
+  "classification": "no_significant_drift",
+  "evidence_constraint": {
+    "breached_indicators": [],
+    "coverage_ratio": 1.0,
+    "input_sha256": "71520469fb1aaf309bf9b9c5204b8c220ab6d9d084d2f0ed912d46feb81d14ab",
+    "measured_indicators": [
+      "latency_p99_ms",
+      "latency_p50_ms",
+      "error_rate_ratio",
+      "availability_ratio",
+      "throughput_mean_rps"
+    ],
+    "policy": "measured-drift-v1",
+    "prose_status": "advisory_not_verified_causality"
+  },
+  "likely_cause": "All indicators are within their tolerance bands, with no significant drift detected. Latency_p99_ms and latency_p50_ms are increasing, but by a small margin (0.0540067 and 0.299593 respectively). Error_rate_ratio is also increasing, but by a very small margin (0.00278242). Availability_ratio is decreasing, but by a very small margin (-0.00286653). Throughput_mean_rps is stable.",
+  "recommendations": [
+    {
+      "action": "Update the baseline to reflect current performance",
+      "confidence": "high",
+      "rationale": "All indicators are within their tolerance bands, indicating that the current baseline is no longer representative of the service's performance.",
+      "remediation_plan": {
+        "evidence_basis": "All indicators are within their tolerance bands, with no significant drift detected.",
+        "expected_impact": "The updated baseline will provide a more accurate representation of the service's performance.",
+        "priority": "short_term",
+        "verification_method": "Re-run drift detection after updating the baseline to verify that the service's performance remains within the tolerance bands."
+      }
+    }
+  ],
+  "schema_version": 1,
+  "service": "fault-lab-svc",
+  "severity": "info"
+}

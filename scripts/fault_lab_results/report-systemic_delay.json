@@ -1,0 +1,59 @@
+{
+  "classification": "latency_regression",
+  "evidence_constraint": {
+    "breached_indicators": [
+      "latency_p50_ms",
+      "latency_p99_ms"
+    ],
+    "coverage_ratio": 1.0,
+    "input_sha256": "688d2ee185d4340feeb04091e0b309d02c4f99b3fa5430c5b4bbb1f3952f1932",
+    "measured_indicators": [
+      "latency_p99_ms",
+      "latency_p50_ms",
+      "error_rate_ratio",
+      "availability_ratio",
+      "throughput_mean_rps"
+    ],
+    "policy": "measured-drift-v1",
+    "prose_status": "advisory_not_verified_causality"
+  },
+  "likely_cause": "latency_p99_ms breached at 9.04784x the band width while error_rate remained within tolerance, indicating a tail-latency issue isolated from request handling correctness",
+  "recommendations": [
+    {
+      "action": "Assess blast radius and consider rollback if recent deployment",
+      "confidence": "high",
+      "rationale": "latency_p99_ms and latency_p50_ms both breached their tolerance bands, indicating a widespread latency issue. This suggests a potential blast radius that requires immediate assessment.",
+      "remediation_plan": {
+        "evidence_basis": "latency_p99_ms and latency_p50_ms both breached their tolerance bands",
+        "expected_impact": "Prevent further degradation and contain the issue",
+        "priority": "immediate",
+        "verification_method": "Re-run drift detection after 1h, verify latency_p99_ms and latency_p50_ms return within tolerance bands"
+      }
+    },
+    {
+      "action": "Investigate specific areas the telemetry points to",
+      "confidence": "medium",
+      "rationale": "latency_p99_ms and latency_p50_ms both increased, while error_rate remained stable. This suggests a potential issue with request handling or downstream dependencies.",
+      "remediation_plan": {
+        "evidence_basis": "latency_p99_ms and latency_p50_ms both increased, while error_rate remained stable",
+        "expected_impact": "Identify and address the root cause of the latency issue",
+        "priority": "short_term",
+        "verification_method": "Analyze logs and telemetry data to identify the root cause of the latency issue"
+      }
+    },
+    {
+      "action": "Prevent recurrence by monitoring and alerting on latency metrics",
+      "confidence": "low",
+      "rationale": "latency_p99_ms and latency_p50_ms both breached their tolerance bands, indicating a potential issue with request handling or downstream dependencies.",
+      "remediation_plan": {
+        "evidence_basis": "latency_p99_ms and latency_p50_ms both breached their tolerance bands",
+        "expected_impact": "Prevent future latency issues by monitoring and alerting on latency metrics",
+        "priority": "long_term",
+        "verification_method": "Verify that latency metrics are within tolerance bands after implementing monitoring and alerting"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "service": "fault-lab-svc",
+  "severity": "critical"
+}

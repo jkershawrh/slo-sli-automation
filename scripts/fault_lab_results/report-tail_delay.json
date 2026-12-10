@@ -1,0 +1,58 @@
+{
+  "classification": "latency_regression",
+  "evidence_constraint": {
+    "breached_indicators": [
+      "latency_p99_ms"
+    ],
+    "coverage_ratio": 1.0,
+    "input_sha256": "942bc14d615313cd75029edb20ab55ce445570d0c99767d57aa67fc25362e7a4",
+    "measured_indicators": [
+      "latency_p99_ms",
+      "latency_p50_ms",
+      "error_rate_ratio",
+      "availability_ratio",
+      "throughput_mean_rps"
+    ],
+    "policy": "measured-drift-v1",
+    "prose_status": "advisory_not_verified_causality"
+  },
+  "likely_cause": "latency_p99_ms breached at 483.06ms vs 49.8619ms baseline, indicating a significant latency regression. The breach magnitude is 19.7362x the band width, suggesting a substantial slowdown. The p50 latency is stable at 35.5686ms, but the p99 latency has diverged, indicating a tail-latency issue.",
+  "recommendations": [
+    {
+      "action": "Investigate and address the root cause of the latency regression",
+      "confidence": "high",
+      "rationale": "The significant breach magnitude and divergence of p99 latency from p50 latency suggest a substantial slowdown that requires immediate attention.",
+      "remediation_plan": {
+        "evidence_basis": "latency_p99_ms breached at 483.06ms vs 49.8619ms baseline, with a breach magnitude of 19.7362x the band width",
+        "expected_impact": "Reducing latency regression by addressing the root cause will improve service performance and user experience",
+        "priority": "immediate",
+        "verification_method": "Re-run drift detection after 1h, verify latency_p99_ms returns within tolerance band [27.9125, 71.8113]"
+      }
+    },
+    {
+      "action": "Monitor and analyze system logs for any errors or exceptions related to the latency regression",
+      "confidence": "medium",
+      "rationale": "Analyzing system logs may provide insights into the root cause of the latency regression and help identify any potential issues",
+      "remediation_plan": {
+        "evidence_basis": "The significant breach magnitude and divergence of p99 latency from p50 latency suggest a substantial slowdown that requires investigation",
+        "expected_impact": "Identifying and addressing the root cause of the latency regression will improve service performance and user experience",
+        "priority": "short_term",
+        "verification_method": "Review system logs for any errors or exceptions related to the latency regression"
+      }
+    },
+    {
+      "action": "Consider implementing load balancing or autoscaling to improve service capacity and reduce latency",
+      "confidence": "low",
+      "rationale": "Implementing load balancing or autoscaling may help improve service capacity and reduce latency, but it is not a direct solution to the latency regression",
+      "remediation_plan": {
+        "evidence_basis": "The significant breach magnitude and divergence of p99 latency from p50 latency suggest a substantial slowdown that requires capacity planning",
+        "expected_impact": "Implementing load balancing or autoscaling may help improve service capacity and reduce latency",
+        "priority": "long_term",
+        "verification_method": "Monitor service performance and latency after implementing load balancing or autoscaling"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "service": "fault-lab-svc",
+  "severity": "high"
+}

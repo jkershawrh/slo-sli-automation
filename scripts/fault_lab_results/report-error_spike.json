@@ -1,0 +1,59 @@
+{
+  "classification": "availability_drop",
+  "evidence_constraint": {
+    "breached_indicators": [
+      "availability_ratio",
+      "error_rate_ratio"
+    ],
+    "coverage_ratio": 1.0,
+    "input_sha256": "b7e757074bd58e7b745cf56308744464ec19c8e184b30747ef3eac184cb1ab52",
+    "measured_indicators": [
+      "latency_p99_ms",
+      "latency_p50_ms",
+      "error_rate_ratio",
+      "availability_ratio",
+      "throughput_mean_rps"
+    ],
+    "policy": "measured-drift-v1",
+    "prose_status": "advisory_not_verified_causality"
+  },
+  "likely_cause": "availability_ratio breached at 21.4789x the band width while error_rate_ratio also breached, indicating a systemic issue affecting both availability and error rate. This is not a tail-latency issue as p50 and p99 latencies are stable.",
+  "recommendations": [
+    {
+      "action": "Assess blast radius and consider rollback if recent deployment",
+      "confidence": "high",
+      "rationale": "availability_ratio and error_rate_ratio both breached, suggesting a widespread impact. This is a critical issue requiring immediate attention.",
+      "remediation_plan": {
+        "evidence_basis": "availability_ratio and error_rate_ratio breached",
+        "expected_impact": "Prevent further degradation and restore service availability",
+        "priority": "immediate",
+        "verification_method": "Re-run drift detection after 1h, verify availability_ratio and error_rate_ratio return within tolerance bands"
+      }
+    },
+    {
+      "action": "Investigate specific areas the telemetry points to",
+      "confidence": "medium",
+      "rationale": "availability_ratio and error_rate_ratio both breached, suggesting a systemic issue. Investigate correlated services and dependencies to identify the root cause.",
+      "remediation_plan": {
+        "evidence_basis": "availability_ratio and error_rate_ratio breached",
+        "expected_impact": "Identify and address the root cause of the systemic issue",
+        "priority": "short_term",
+        "verification_method": "Analyze logs and telemetry data to confirm the root cause and verify the fix"
+      }
+    },
+    {
+      "action": "Prevent recurrence by monitoring, alerting, and capacity planning",
+      "confidence": "low",
+      "rationale": "The systemic issue affecting availability and error rate suggests a need for long-term prevention measures. Monitor and alert on key indicators, and plan for capacity increases to prevent similar issues in the future.",
+      "remediation_plan": {
+        "evidence_basis": "availability_ratio and error_rate_ratio breached",
+        "expected_impact": "Prevent similar issues in the future",
+        "priority": "long_term",
+        "verification_method": "Regularly review telemetry data and adjust monitoring and alerting thresholds as needed"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "service": "fault-lab-svc",
+  "severity": "critical"
+}

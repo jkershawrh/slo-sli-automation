@@ -1,0 +1,83 @@
+{
+  "all_breached_indicators": [],
+  "baseline_schema_version": 1,
+  "dominant_signal": {
+    "breach_magnitude": 0.0,
+    "class": "no_significant_drift",
+    "indicator": "none"
+  },
+  "evaluated_at": "2026-12-10T05:06:22Z",
+  "evaluation_window": "1h",
+  "indicators": [
+    {
+      "abs_deviation": 0.0540067,
+      "band_breach": false,
+      "band_lower": 27.9125,
+      "band_upper": 71.8113,
+      "baseline_value": 49.8619,
+      "direction": "increasing",
+      "first_pass_class": "no_significant_drift",
+      "live_value": 49.9159,
+      "name": "latency_p99_ms",
+      "rel_deviation": 0.00108313
+    },
+    {
+      "abs_deviation": 0.299593,
+      "band_breach": false,
+      "band_lower": 10.4601,
+      "band_upper": 54.3589,
+      "baseline_value": 32.4095,
+      "direction": "increasing",
+      "first_pass_class": "no_significant_drift",
+      "live_value": 32.7091,
+      "name": "latency_p50_ms",
+      "rel_deviation": 0.009244
+    },
+    {
+      "abs_deviation": 0.00278242,
+      "band_breach": false,
+      "band_lower": 0.0247137,
+      "band_upper": 0.0339025,
+      "baseline_value": 0.0293081,
+      "direction": "increasing",
+      "first_pass_class": "no_significant_drift",
+      "live_value": 0.0320905,
+      "name": "error_rate_ratio",
+      "rel_deviation": 0.0949369
+    },
+    {
+      "abs_deviation": 0.00278252,
+      "band_breach": false,
+      "band_lower": 0.966098,
+      "band_upper": 0.975286,
+      "baseline_value": 0.970692,
+      "direction": "decreasing",
+      "first_pass_class": "no_significant_drift",
+      "live_value": 0.967909,
+      "name": "availability_ratio",
+      "rel_deviation": -0.00286653
+    },
+    {
+      "abs_deviation": 7.10543e-15,
+      "band_breach": false,
+      "band_lower": 58.6981,
+      "band_upper": 61.1018,
+      "baseline_value": 59.9,
+      "direction": "stable",
+      "first_pass_class": "no_significant_drift",
+      "live_value": 59.9,
+      "name": "throughput_mean_rps",
+      "rel_deviation": 1.18621e-16
+    }
+  ],
+  "provenance": {
+    "coverage_ratio": 1.0,
+    "prometheus_endpoint": "fault-lab://instrumented-simulator",
+    "query_timestamps": {
+      "end": "2026-12-10T05:06:22Z",
+      "start": "2026-12-10T05:04:52Z"
+    }
+  },
+  "schema_version": 1,
+  "service": "fault-lab-svc"
+}

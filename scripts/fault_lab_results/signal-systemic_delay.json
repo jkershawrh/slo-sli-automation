@@ -1,0 +1,86 @@
+{
+  "all_breached_indicators": [
+    "latency_p99_ms",
+    "latency_p50_ms"
+  ],
+  "baseline_schema_version": 1,
+  "dominant_signal": {
+    "breach_magnitude": 9.04784,
+    "class": "latency_regression",
+    "indicator": "latency_p99_ms"
+  },
+  "evaluated_at": "2026-12-10T05:02:15Z",
+  "evaluation_window": "1h",
+  "indicators": [
+    {
+      "abs_deviation": 198.595,
+      "band_breach": true,
+      "band_lower": 27.9125,
+      "band_upper": 71.8113,
+      "baseline_value": 49.8619,
+      "direction": "increasing",
+      "first_pass_class": "latency_regression",
+      "live_value": 248.456,
+      "name": "latency_p99_ms",
+      "rel_deviation": 3.98289
+    },
+    {
+      "abs_deviation": 140.414,
+      "band_breach": true,
+      "band_lower": 10.4601,
+      "band_upper": 54.3589,
+      "baseline_value": 32.4095,
+      "direction": "increasing",
+      "first_pass_class": "latency_regression",
+      "live_value": 172.824,
+      "name": "latency_p50_ms",
+      "rel_deviation": 4.3325
+    },
+    {
+      "abs_deviation": 0.00110773,
+      "band_breach": false,
+      "band_lower": 0.0247137,
+      "band_upper": 0.0339025,
+      "baseline_value": 0.0293081,
+      "direction": "decreasing",
+      "first_pass_class": "no_significant_drift",
+      "live_value": 0.0282004,
+      "name": "error_rate_ratio",
+      "rel_deviation": -0.037796
+    },
+    {
+      "abs_deviation": 0.00110763,
+      "band_breach": false,
+      "band_lower": 0.966098,
+      "band_upper": 0.975286,
+      "baseline_value": 0.970692,
+      "direction": "increasing",
+      "first_pass_class": "no_significant_drift",
+      "live_value": 0.9718,
+      "name": "availability_ratio",
+      "rel_deviation": 0.00114107
+    },
+    {
+      "abs_deviation": 0.0333333,
+      "band_breach": false,
+      "band_lower": 58.6981,
+      "band_upper": 61.1018,
+      "baseline_value": 59.9,
+      "direction": "decreasing",
+      "first_pass_class": "no_significant_drift",
+      "live_value": 59.8667,
+      "name": "throughput_mean_rps",
+      "rel_deviation": -0.000556483
+    }
+  ],
+  "provenance": {
+    "coverage_ratio": 1.0,
+    "prometheus_endpoint": "fault-lab://instrumented-simulator",
+    "query_timestamps": {
+      "end": "2026-12-10T05:02:15Z",
+      "start": "2026-12-10T05:00:45Z"
+    }
+  },
+  "schema_version": 1,
+  "service": "fault-lab-svc"
+}
