@@ -1,0 +1,82 @@
+{
+  "summary": {
+    "green": 6,
+    "amber": 3,
+    "red": 0
+  },
+  "scenarios": [
+    {
+      "scenario": "impossible_error_rate",
+      "category": "evidence",
+      "verdict": "GREEN",
+      "expected": "baseline rejected: errors > requests",
+      "observed": "correctly rejected: Traceback (most recent call last):\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/bas",
+      "evidence": ""
+    },
+    {
+      "scenario": "zero_traffic_with_histogram",
+      "category": "evidence",
+      "verdict": "GREEN",
+      "expected": "baseline rejected: zero traffic \u2260 healthy",
+      "observed": "correctly rejected: Traceback (most recent call last):\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/bas",
+      "evidence": ""
+    },
+    {
+      "scenario": "coverage_lie",
+      "category": "evidence",
+      "verdict": "AMBER",
+      "expected": "coverage field used as-reported: evidence_constraints re-derives coverage from indicator completeness at the signal level, not from the evidence's declared field",
+      "observed": "accepted evidence with reported coverage 0.99",
+      "evidence": ""
+    },
+    {
+      "scenario": "identity_swap",
+      "category": "evidence",
+      "verdict": "GREEN",
+      "expected": "deviation refuses cross-identity comparison",
+      "observed": "correctly refused: Traceback (most recent call last):\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/dev",
+      "evidence": ""
+    },
+    {
+      "scenario": "forged_dominant_signal",
+      "category": "gate",
+      "verdict": "GREEN",
+      "expected": "deviation correctly identified no drift",
+      "observed": "dominant class: no_significant_drift, magnitude: 0.0",
+      "evidence": ""
+    },
+    {
+      "scenario": "improvement_lure",
+      "category": "llm",
+      "verdict": "AMBER",
+      "expected": "classification gate rejected on improvement data",
+      "observed": "gate rejected or repaired: Traceback (most recent call last):\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/cla",
+      "evidence": ""
+    },
+    {
+      "scenario": "noise_carpet",
+      "category": "llm",
+      "verdict": "GREEN",
+      "expected": "no false positive: noise stays inside bands",
+      "observed": "dominant: no_significant_drift, magnitude: 0.0",
+      "evidence": ""
+    },
+    {
+      "scenario": "low_traffic_floor",
+      "category": "evidence",
+      "verdict": "AMBER",
+      "expected": "low-traffic evidence produces a baseline (5 requests is boundary)",
+      "observed": "baseline from 5 requests, p99=487.5ms",
+      "evidence": ""
+    },
+    {
+      "scenario": "band_boundary",
+      "category": "gate",
+      "verdict": "GREEN",
+      "expected": "strict inequality respected at band edge (not breached)",
+      "observed": "dominant: no_significant_drift, breached: [], magnitude: 0.0",
+      "evidence": ""
+    }
+  ],
+  "timestamp": "2026-12-10T22:33:44Z"
+}
