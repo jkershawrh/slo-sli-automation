@@ -10,6 +10,7 @@ import math
 from schemas.validate import validate
 
 MIN_COVERAGE = 0.8
+MIN_REQUEST_COUNT = 20  # minimum measured requests for a meaningful drift verdict
 
 
 class EvidenceConstraintError(ValueError):
@@ -36,6 +37,12 @@ def require_coverage(artifact):
     finite_artifact(artifact)
     if artifact.get("provenance", {}).get("coverage_ratio", 0) < MIN_COVERAGE:
         raise EvidenceConstraintError("At least 0.8 measured coverage is required; collect more evidence")
+    req = artifact.get("provenance", {}).get("covered_requests", None)
+    if req is not None and req < MIN_REQUEST_COUNT:
+        raise EvidenceConstraintError(
+            "Insufficient request volume for a drift verdict: at least {} "
+            "measured requests are required (got {})".format(
+                MIN_REQUEST_COUNT, req))
 
 
 def _rounding_error(value):

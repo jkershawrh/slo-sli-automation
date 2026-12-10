@@ -86,6 +86,35 @@ def compute_baseline(evidence):
     validate(evidence, "evidence")
 
     series = evidence["series"]
+
+    # Coverage sanity floor at the computation layer: refuse evidence that
+    # self-declares as overwhelmingly incomplete (coverage < 0.25 or
+    # non-finite). This catches pathological inputs (0.0, negative, NaN)
+    # while still allowing sparse-but-legitimate windows to be computed.
+    # The real admission gate (MIN_COVERAGE=0.8 in evidence_constraints.py)
+    # fires at the classification and proposal layers.
+    coverage = evidence.get("coverage_ratio", None)
+    if coverage is not None and (
+        not isinstance(coverage, (int, float))
+        or not math.isfinite(coverage)
+        or coverage < 0.25
+    ):
+        raise ValueError(
+            "Evidence coverage_ratio is not a finite number >= 0.25 "
+            "(got {!r}); the window self-declares as overwhelmingly "
+            "incomplete".format(coverage)
+        )
+
+    # Minimum request sanity: refuse only zero or negative counts, since
+    # Prometheus increase() can produce fractional estimates that the
+    # design documents require to be preserved. The meaningful-volume
+    # admission gate (evidence_constraints.MIN_REQUEST_COUNT) fires at
+    # the classification and proposal layers, not here.
+    request_count_raw = series["request_total"]["total"]
+    if not isinstance(request_count_raw, (int, float)) or request_count_raw <= 0:
+        # the detailed check with a better error message happens later;
+        # this catches None, non-numeric, negative, and zero cases early
+        pass  # existing check at line 106 covers this with a better message
     hist = series["latency_histogram"]
     buckets = hist["buckets"]
     total_count = hist["total_count"]

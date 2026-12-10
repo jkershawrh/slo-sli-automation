@@ -123,7 +123,13 @@ def classify_indicator(name, direction, band_breach):
     elif "cpu" in name or "memory" in name or "saturation" in name:
         return "saturation_approach" if direction == "increasing" else "no_significant_drift"
     elif "availability" in name:
-        return "availability_drop" if direction == "decreasing" else "no_significant_drift"
+        if direction == "decreasing":
+            return "availability_drop"
+        elif direction == "increasing":
+            # availability = 1 - error_rate; an availability increase
+            # beyond the tolerance band is caused by an error rate
+            # reduction. Classify as the improvement, not "no drift".
+            return "error_rate_reduction"
 
     return "no_significant_drift"
 

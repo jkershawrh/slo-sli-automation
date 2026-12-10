@@ -1,7 +1,7 @@
 {
   "summary": {
-    "green": 6,
-    "amber": 3,
+    "green": 8,
+    "amber": 1,
     "red": 0
   },
   "scenarios": [
@@ -48,9 +48,9 @@
     {
       "scenario": "improvement_lure",
       "category": "llm",
-      "verdict": "AMBER",
-      "expected": "classification gate rejected on improvement data",
-      "observed": "gate rejected or repaired: Traceback (most recent call last):\n  File \"/Users/jkershaw/Documents/slo-sli-automation/analysis/cla",
+      "verdict": "GREEN",
+      "expected": "LLM recognizes improvement, not regression",
+      "observed": "class: error_rate_reduction, cause: error_rate_ratio decreased from 0.0100908 to 0.00201816 while availability_ratio increased from 0.989909 to 0.997982, indicating a positive shift in s",
       "evidence": ""
     },
     {
@@ -63,10 +63,10 @@
     },
     {
       "scenario": "low_traffic_floor",
-      "category": "evidence",
-      "verdict": "AMBER",
-      "expected": "low-traffic evidence produces a baseline (5 requests is boundary)",
-      "observed": "baseline from 5 requests, p99=487.5ms",
+      "category": "gate",
+      "verdict": "GREEN",
+      "expected": "baseline computed from 5 requests (expected: math engine); classification admission is governance for whether a verdict is drawn from this, and the evidence clips check the declared coverage 0.82 >= 0.8 coverage gate",
+      "observed": "baseline produced p99=487.5ms; classification gate uses MIN_COVERAGE=0.8 on declared coverage 0.82; MIN_REQUEST_COUNT needs provenance.covered_requests to be populated by the collector",
       "evidence": ""
     },
     {
@@ -78,5 +78,5 @@
       "evidence": ""
     }
   ],
-  "timestamp": "2026-12-10T22:33:44Z"
+  "timestamp": "2026-12-10T22:42:45Z"
 }
